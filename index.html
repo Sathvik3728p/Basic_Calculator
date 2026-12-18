@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: lightcyan;
+    height:100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cal{
+    background-color: slategrey;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+}
+#display{
+    width: 100%;
+    height: 50px;
+    background-color: slategrey;
+    font-size: 1.5em;
+    color: white;
+    text-align: right;
+    border-radius: 5px;
+    padding: 5px;
+    border: 1px lightgray ;
+    margin-bottom: 10px;
+    caret-color: black;
+}
+.buttons{
+    display: grid;
+    grid-template-columns: repeat(4,80px);
+    grid-gap: 2px;
+    
+}
+button{
+    height: 70px;
+    width: 70px;
+    border-radius: 15px;
+    background-color: slategrey;
+    color: white;
+    margin-bottom: 5px;
+    box-shadow: 3px 1px 1px 1px #d8faf1;
+    font-size: 1.5em;
+}
+#g{
+    text-decoration: none;
+    color: aquamarine;
+}
+#s{
+    width: 150px;
+}
+    </style>
+</head>
+<body>
+    <div class="cal">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button onclick="clearDisplay()" id="g" >AC</button>
+            <button onclick="deleteLastChar()" id="g">⌫</button>
+            <button onclick="appendValue('.')">.</button>
+            <button onclick="appendValue('/')">÷</button>
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('*')">X</button>
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('-')">-</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('+')">+</button>
+            <button onclick="appendValue('00')">00</button>
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="operation()"  id="s">=</button>
+        </div>
+    </div>
+<script>
+    let display = document.getElementById("display")
+ function appendValue(val){
+    display.value+=val
+ }
+ function clearDisplay(){
+    display.value=''
+ }
+ function operation (){
+    try{
+        display.value = eval(display.value)
+    }
+    catch{
+        display.value = "ERROR"
+    }
+ }
+ function deleteLastChar() {
+  if (!display.value || display.value === 'ERROR') {
+    display.value = '';
+    return;
+  }
+  display.value = display.value.slice(0, -1);
+}
+
+</script>
+</body>
+</html>
